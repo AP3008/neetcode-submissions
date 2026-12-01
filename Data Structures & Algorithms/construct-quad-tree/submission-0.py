@@ -1,0 +1,32 @@
+"""
+# Definition for a QuadTree node.
+class Node:
+    def __init__(self, val=False, isLeaf=False, topLeft=None, topRight=None, bottomLeft=None, bottomRight=None):
+        self.val = val
+        self.isLeaf = isLeaf
+        self.topLeft = topLeft
+        self.topRight = topRight
+        self.bottomLeft = bottomLeft
+        self.bottomRight = bottomRight
+"""
+
+class Solution:
+    def construct(self, grid: List[List[int]]) -> 'Node':   
+        # We want to divide everything into quadrants of matching values, we recursively create more quandrants within quadrants until we are left with 2x2 matrix which would be the furthest down we can divide this. 
+
+        def dfs(n, r, c):
+            allSame = True
+            for i in range(n):
+                for j in range(n):
+                    if grid[r][c] != grid[r+i][c+j]:
+                        allSame = False
+                        break
+            if allSame:
+                return Node(True if grid[r][c] else False, True)
+            n = n//2
+            topleft = dfs(n,r,c)
+            topright = dfs(n,r,c+n)
+            bottomleft = dfs(n, r+n, c)
+            bottomright = dfs(n, r+n, c+n)
+            return Node(False, False, topleft, topright, bottomleft ,bottomright)
+        return dfs(len(grid), 0,0)
